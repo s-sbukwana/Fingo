@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taxi Rank Dispatch - Passenger Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="card">
+    <h1>RankRide Taxi</h1>
+    <p class="subtitle">Request a taxi directly from the rank</p>
+
+    <!-- Login / Sign Up Tabs -->
+    <div class="tabs">
+      <div id="tab-login" class="tab active">Log In</div>
+      <div id="tab-signup" class="tab">Sign Up</div>
+    </div>
+
+    <!-- Auth Form -->
+    <form id="auth-form">
+      <!-- Extra fields shown only during Sign Up -->
+      <div id="signup-fields" class="hidden">
+        <div class="form-group">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" placeholder="e.g. Thabo Mokoena" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="e.g. 082 123 4567" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required placeholder="you@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required minlength="6" placeholder="Minimum 6 characters" />
+      </div>
+
+      <button type="submit" id="submit-btn">Log In</button>
+    </form>
+
+    <div id="message-box" class="message"></div>
+
+    <!-- Links for Drivers and Rank Marshals -->
+    <div class="staff-links">
+      Staff Portal:
+      <a href="driver.html">Driver Login</a> |
+      <a href="admin.html">Rank Marshal</a>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
