@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankRide Taxi - Passenger Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="card">
+    <!-- Top Header & Logout -->
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1>RankRide Taxi</h1>
+        <p class="subtitle" id="welcome-text">Welcome, Passenger</p>
+      </div>
+      <button type="button" id="logout-btn" style="width: auto; padding: 8px 14px;">Log Out</button>
+    </div>
+
+    <div id="message-box" class="message"></div>
+
+    <!-- Active Ride Status Panel (Hidden when no active ride) -->
+    <div id="active-ride-panel" class="hidden" style="margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
+      <h3>Current Taxi Request</h3>
+      <p><strong>Status:</strong> <span id="ride-status">Waiting for Rank Marshal...</span></p>
+      <p><strong>Rank:</strong> <span id="ride-rank">-</span></p>
+      <p><strong>Destination:</strong> <span id="ride-destination">-</span></p>
+      <p><strong>Passengers:</strong> <span id="ride-seats">1</span></p>
+      <p id="driver-info" class="hidden"><strong>Assigned Taxi:</strong> <span id="ride-driver">-</span></p>
+
+      <button type="button" id="cancel-ride-btn" style="margin-top: 12px; background-color: #d9534f;">Cancel Request</button>
+    </div>
+
+    <!-- Request a Taxi Form -->
+    <form id="request-form" style="margin-top: 20px;">
+      <h3>Request a Taxi</h3>
+
+      <div class="form-group">
+        <label for="rank-select">Select Taxi Rank</label>
+        <select id="rank-select" required>
+          <option value="">-- Choose a Rank --</option>
+          <option value="Bree Taxi Rank">Bree Taxi Rank</option>
+          <option value="MTN Noord Taxi Rank">MTN Noord Taxi Rank</option>
+          <option value="Baragwanath Taxi Rank">Baragwanath Taxi Rank</option>
+          <option value="Wanderers Taxi Rank">Wanderers Taxi Rank</option>
+          <option value="Randburg Taxi Rank">Randburg Taxi Rank</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="destination">Destination</label>
+        <input type="text" id="destination" required placeholder="e.g. Sandton, Soweto, Midrand" />
+      </div>
+
+      <div class="form-group">
+        <label for="passengers">Number of Seats</label>
+        <input type="number" id="passengers" min="1" max="15" value="1" required />
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Pickup Note (Optional)</label>
+        <input type="text" id="notes" placeholder="e.g. Wearing a red jacket near Gate 2" />
+      </div>
+
+      <button type="submit" id="request-btn">Request Taxi</button>
+    </form>
+  </div>
+
+  <script src="passenger.js"></script>
+</body>
+</html>
