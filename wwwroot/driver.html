@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankRide Taxi - Driver Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 15px;
+      background-color: #fff;
+    }
+    .ride-card {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background-color: #f8fafc;
+    }
+    .ride-card p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #2d3748;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 4px;
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIEW 1: DRIVER LOGIN -->
+  <div class="card" id="login-view">
+    <h1>Driver Portal</h1>
+    <p class="subtitle">Log in to manage your rank queue and trips</p>
+
+    <form id="driver-login-form">
+      <div class="form-group">
+        <label for="email">Driver Email</label>
+        <input type="email" id="email" required placeholder="driver@rankride.co.za" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Enter password" />
+      </div>
+
+      <button type="submit" id="login-btn">Log In as Driver</button>
+    </form>
+
+    <div id="login-message" class="message"></div>
+
+    <div class="staff-links">
+      <a href="index.html">Passenger Login</a> |
+      <a href="admin.html">Rank Marshal</a>
+    </div>
+  </div>
+
+  <!-- VIEW 2: DRIVER DASHBOARD (Shown after login) -->
+  <div class="card hidden" id="dashboard-view" style="max-width: 480px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 style="text-align: left;">Driver Portal</h1>
+        <p class="subtitle" id="driver-welcome" style="text-align: left; margin-bottom: 0;">Welcome, Driver</p>
+      </div>
+      <button type="button" id="logout-btn" style="width: auto; padding: 8px 14px;">Log Out</button>
+    </div>
+
+    <div id="dash-message" class="message"></div>
+
+    <!-- Driver Status & Rank Queue -->
+    <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+      <div class="form-group">
+        <label for="driver-rank">Current Taxi Rank</label>
+        <select id="driver-rank">
+          <option value="">-- Offline / Not at Rank --</option>
+          <option value="Bree Taxi Rank">Bree Taxi Rank</option>
+          <option value="MTN Noord Taxi Rank">MTN Noord Taxi Rank</option>
+          <option value="Baragwanath Taxi Rank">Baragwanath Taxi Rank</option>
+          <option value="Wanderers Taxi Rank">Wanderers Taxi Rank</option>
+          <option value="Randburg Taxi Rank">Randburg Taxi Rank</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="driver-status">Availability Status</label>
+        <select id="driver-status">
+          <option value="Available">Available (In Queue)</option>
+          <option value="Loading">Loading Passengers</option>
+          <option value="En Route">En Route</option>
+          <option value="Offline">Offline</option>
+        </select>
+      </div>
+
+      <button type="button" id="save-status-btn">Update Status</button>
+    </div>
+
+    <!-- Assigned Trips Section -->
+    <div style="margin-top: 22px; padding-top: 14px; border-top: 1px solid #e2e8f0;">
+      <h3 style="margin: 0 0 10px; font-size: 17px; color: #1a202c;">Assigned Passenger Requests</h3>
+      <div id="assigned-rides-list">
+        <p style="font-size: 14px; color: #718096;">No active trips assigned yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="driver.js"></script>
+</body>
+</html>
