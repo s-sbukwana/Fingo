@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankRide Taxi - Rank Marshal Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    select {
+      width: 100%;
+      padding: 9px;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #fff;
+    }
+    .dispatch-card {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background-color: #f8fafc;
+    }
+    .dispatch-card p {
+      margin: 4px 0;
+      font-size: 14px;
+      color: #2d3748;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 4px;
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+    .badge-green {
+      background-color: #c6f6d5;
+      color: #22543d;
+    }
+    .badge-gray {
+      background-color: #edf2f7;
+      color: #4a5568;
+    }
+    .assign-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .assign-row select {
+      flex: 1;
+    }
+    .assign-row button {
+      width: auto;
+      margin-top: 0;
+      padding: 9px 14px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIEW 1: RANK MARSHAL LOGIN -->
+  <div class="card" id="login-view">
+    <h1>Rank Marshal</h1>
+    <p class="subtitle">Rank dispatch and fleet administration</p>
+
+    <form id="marshal-login-form">
+      <div class="form-group">
+        <label for="email">Marshal Email</label>
+        <input type="email" id="login-email" name ="email" required placeholder="marshal@rankride.co.za" />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="login-password" name = "password" required placeholder="Enter password" />
+      </div>
+      <button type="submit" id="login-btn">Log In as Rank Marshal</button>
+    </form>
+
+    <div id="login-message" class="message"></div>
+
+    <div class="staff-links">
+      <a href="index.html">Passenger Login</a> |
+      <a href="driver.html">Driver Login</a>
+    </div>
+  </div>
+
+  <!-- VIEW 2: RANK MARSHAL DASHBOARD -->
+  <div class="card hidden" id="dashboard-view" style="max-width: 580px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h1 style="text-align: left;">Rank Marshal</h1>
+        <p class="subtitle" id="marshal-welcome" style="text-align: left; margin-bottom: 0;">Control Center</p>
+      </div>
+      <button type="button" id="logout-btn" style="width: auto; padding: 8px 14px;">Log Out</button>
+    </div>
+
+    <div id="dash-message" class="message"></div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs" style="margin-top: 18px;">
+      <div id="tab-dispatch" class="tab active">Dispatch Queue</div>
+      <div id="tab-drivers" class="tab">Drivers</div>
+      <div id="tab-register" class="tab">Add Staff</div>
+    </div>
+
+    <!-- TAB 1: LIVE PASSENGER REQUESTS -->
+    <div id="panel-dispatch">
+      <div class="form-group">
+        <label for="filter-rank">Filter by Taxi Rank</label>
+        <select id="filter-rank">
+          <option value="ALL">All Taxi Ranks</option>
+          <option value="Bree Taxi Rank">Bree Taxi Rank</option>
+          <option value="MTN Noord Taxi Rank">MTN Noord Taxi Rank</option>
+          <option value="Baragwanath Taxi Rank">Baragwanath Taxi Rank</option>
+          <option value="Wanderers Taxi Rank">Wanderers Taxi Rank</option>
+          <option value="Randburg Taxi Rank">Randburg Taxi Rank</option>
+        </select>
+      </div>
+      <div id="rides-list">
+        <p style="font-size: 14px; color: #718096;">Loading requests...</p>
+      </div>
+    </div>
+
+    <!-- TAB 2: REGISTERED DRIVERS -->
+    <div id="panel-drivers" class="hidden">
+      <div id="drivers-list">
+        <p style="font-size: 14px; color: #718096;">Loading drivers...</p>
+      </div>
+    </div>
+
+    <!-- TAB 3: REGISTER NEW DRIVER OR MARSHAL -->
+    <div id="panel-register" class="hidden">
+      <form id="register-staff-form">
+        <div class="form-group">
+          <label for="staff-role">Staff Role</label>
+          <select id="staff-role" name="role"  >
+            <option value="driver">Taxi Driver</option>
+            <option value="marshal">Rank Marshal (Admin)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="staff-name">Full Name</label>
+          <input type="text" id="staff-name"  name="full_name" required placeholder="e.g. Sipho Ndlovu" />
+        </div>
+        <div class="form-group">
+          <label for="staff-phone">Phone Number</label>
+          <input type="tel" id="staff-phone" name="phone" required placeholder="e.g. 071 234 5678" />
+        </div>
+        <div class="form-group" id="vehicle-group">
+          <label for="staff-vehicle">Taxi Registration Number</label>
+          <input type="text" id="staff-vehicle" name="vehicle_reg" required placeholder="e.g. GP 45 XY GP" />
+        </div>
+        <div class="form-group">
+          <label for="staff-email">Email Address</label>
+          <input type="email" id="staff-email" name="email" required placeholder="staff@rankride.co.za" />
+        </div>
+        <div class="form-group">
+          <label for="staff-password">Temporary Password</label>
+          <input type="password" id="staff-password" name="password" required minlength="6" placeholder="Minimum 6 characters" />
+        </div>
+        <button type="submit" id="register-staff-btn">Create Staff Account</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="rank-marshal.js"></script>
+</body>
+</html>
